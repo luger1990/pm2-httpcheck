@@ -1,0 +1,40 @@
+{
+  "name": "pm2-httpcheck",
+  "version": "2.0.0",
+  "description": "PM2 module for HTTP health checking and automatic process restart.",
+  "dependencies": {
+    "console-stamp": "^3.1.2",
+    "pm2": "^6.0.8",
+    "pmx": "^1.6.7",
+    "request": "^2.88.2",
+    "request-promise": "^4.2.2"
+  },
+  "files": [
+    "index.js",
+    "class-process-httpcheck.js"
+  ],
+  "config": {
+    "debug": "info",
+    "checking_interval": 10,
+    "fails_to_restart": 3,
+    "checking_timeout": 5000
+  },
+  "apps": [
+    {
+      "script": "index.js",
+      "merge_logs": true,
+      "max_memory_restart": "200M"
+    }
+  ],
+  "author": "Luger",
+  "keywords": ["pm2", "http", "health-check", "monitoring", "restart", "httpcheck"],
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:luger1990/pm2-httpcheck.git"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^8.35.0",
+    "eslint-config-google": "^0.14.0"
+  }
+}
